@@ -1,0 +1,35 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Liberation Sans}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={align=center},
+box/.style={draw=teal!70!black,fill=teal!5,rounded corners=3pt,minimum width=4.4cm,minimum height=1.28cm},
+ext/.style={box,draw=gray,fill=black!4},
+flow/.style={-{Stealth[length=3mm]},thick,draw=blue!45!black},
+tag/.style={fill=white,font=\small\bfseries,text=blue!45!black,inner sep=2pt}]
+\node[ext] (p) at (0,0) {Поставщик весов\\и исследователь};
+\node[box] (q) at (0,-2.65) {Приём файла\\Карантин и очередь};
+\node[box,fill=orange!10,draw=orange!80!black] (l) at (0,-5.3) {Загрузчик PyTorch\\CVE-2026-24747};
+\node[box] (t) at (5.6,-5.3) {Дообучение\\и проверка качества};
+\node[box] (d) at (5.6,-2.65) {Хранилище выборок\\Версии и разметка};
+\node[ext] (e) at (5.6,0) {Редактор данных};
+\node[box] (r) at (11.2,-5.3) {Издатель и реестр\\одобренных моделей};
+\node[box] (i) at (11.2,-2.65) {API и локальный\\инференс};
+\node[ext] (c) at (11.2,0) {Клиент};
+\draw[flow] (p)--node[tag]{Г1 · веса} (q);
+\draw[flow] (q)--node[tag]{Г2 · задание и файл} (l);
+\draw[flow] (l)--node[tag,rotate=90]{Г3 · веса} (t);
+\draw[flow] (e)--node[tag]{Г4 · правки} (d);
+\draw[flow] (d)--node[tag]{Г5 · снимок} (t);
+\draw[flow] (t)--node[tag,rotate=90]{Г6 · выпуск} (r);
+\draw[flow] (r)--node[tag]{Г7 · версия} (i);
+\draw[flow,{Stealth}-{Stealth}] (i)--node[tag]{Г8 · изображение / класс} (c);
+\node[box] (b) at (0,-8) {Сборка CI\\Образ и зависимости};
+\node[box] (a) at (5.6,-8) {Журнал аудита\\Приём событий служб};
+\node[box] (k) at (11.2,-8) {Хранилище секретов};
+\draw[flow] (b)--node[tag]{Г9 · образ} (l);
+\draw[flow] (t)--node[tag]{Г10 · события} (a);
+\draw[flow] (k)--node[tag]{Г11 · ключ издателя} (r);
+\end{tikzpicture}
+\end{document}
