@@ -20,3 +20,5 @@ presentation/
 
 # pytorch archive
 pytorch-0e2459f08fc5329979e6ad986014278f2a87618c
+scripts/8_rce_poc/prev_tries
+scripts/8_rce_poc/promts
