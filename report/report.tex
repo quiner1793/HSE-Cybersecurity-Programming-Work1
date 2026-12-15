@@ -1166,15 +1166,22 @@ ASLR выключен (\texttt{setarch -R}) & рандомизация баз li
 \appendix
 \chapter{Материалы для проверки}
 
-Электронные материалы работы доступны в \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1}{репозитории}.
-Ниже перечислены файлы, необходимые для проверки результатов и повторения расчётов.
+\section*{Материалы, требуемые заданиями}
+\begin{itemize}
+\item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1}{Репозиторий работы}.
+\item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/data/vulnerabilities_final.csv}{\path{vulnerabilities_final.csv}} --- итоговая таблица уязвимостей для части~1 (32 CVE, 25 полей).
+\item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/data/analysis/5_cve_2026_24747/cve-2026-24747.stix.json}{\path{cve-2026-24747.stix.json}} --- описание выбранной уязвимости в формате STIX~2.1 для части~1.
+\item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/tree/master/scripts/1_collect_pytorch_vulns}{\path{scripts/1_collect_pytorch_vulns/}} --- скрипт автоматизированного сбора данных и инструкция запуска для части~1.
+\item \hyperref[sec:allruns]{Протокол опытов E1--E6} и \hyperref[sec:servicecheck]{результаты проверки изоляции} для части~2 приведены в главе~4.
+\item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/report/service.pdf}{\path{service.pdf}} --- схема сервиса с пронумерованными границами доверия для части~3. В отчёте она приведена на рисунке~\ref{fig:service}.
+\item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/data/threats_risks.csv}{\path{threats_risks.csv}} --- реестр угроз и рисков для части~3. В него включены меры, критерии проверки, результаты и владельцы рисков У-01--У-06.
+\end{itemize}
 
-\section*{Материалы модели угроз}
-Схема приведена на рисунке~\ref{fig:service} и отдельно в \path{report/service.pdf}. Исходник схемы находится в \path{report/service.tex}. Таблица \path{data/threats_risks.csv} объединяет угрозы, меры, критерии, результаты и владельцев по коду У-01--У-06. В \path{data/experiment_summary.csv} приведена сводка по сериям из раздела~\ref{sec:allruns}. Она воспроизводит данные протокола без восстановления отсутствующих индивидуальных измерений.
+\section*{Дополнительные материалы стенда и модели угроз}
+Исходник схемы --- \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/report/service.tex}{\path{service.tex}}. В \path{data/experiment_summary.csv} приведена сводка по сериям из раздела~\ref{sec:allruns}. Она воспроизводит данные протокола без восстановления отсутствующих индивидуальных измерений.
 
 \section*{Исходные данные и правила отбора}
 \begin{itemize}
-\item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/data/vulnerabilities_final.csv}{\path{vulnerabilities_final.csv}} - итоговая таблица: 32 CVE, 25 полей задания.
 \item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/data/vulnerabilities.csv}{\path{vulnerabilities.csv}} - рабочая таблица кандидатов и результаты ручной проверки.
 \item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/data/manual_review.md}{\path{manual_review.md}} - критерии включения записей.
 \item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/data/raw/bdu_vullist.xlsx}{\path{bdu_vullist.xlsx}} - выгрузка БДУ.
@@ -1185,7 +1192,6 @@ ASLR выключен (\texttt{setarch -R}) & рандомизация баз li
 
 \section*{Скрипты воспроизведения}
 \begin{itemize}
-\item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/scripts/1_collect_pytorch_vulns/__main__.py}{\path{__main__.py}} - сбор.
 \item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/scripts/2_compare_sources/__main__.py}{\path{__main__.py}} - сопоставление баз.
 \item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/scripts/3_analyze_cwe/__main__.py}{\path{__main__.py}} - анализ CWE.
 \item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/scripts/4_compare_cvss/__main__.py}{\path{__main__.py}} - сравнение CVSS и EPSS.
@@ -1206,7 +1212,6 @@ ASLR выключен (\texttt{setarch -R}) & рандомизация баз li
 \item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/data/analysis/3_cvss/comparisons.csv}{\path{comparisons.csv}} - парные сравнения оценок.
 \item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/data/analysis/4_disclosure/channels.png}{\path{channels.png}} - каналы раскрытия.
 \item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/data/analysis/4_disclosure/disclosure_by_cve.csv}{\path{disclosure_by_cve.csv}} - исследователи и даты.
-\item \href{https://github.com/quiner1793/HSE-Cybersecurity-Programming-Work1/blob/master/data/analysis/5_cve_2026_24747/cve-2026-24747.stix.json}{\path{cve-2026-24747.stix.json}} - STIX 2.1.
 \end{itemize}
 
 \end{document}
